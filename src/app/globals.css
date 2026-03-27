@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Fonts */
+  --font-serif: var(--font-noto-serif);
+  --font-sans: var(--font-manrope);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Brand Colors */
+  --color-primary: #7d5070;
+  --color-primary-container: #b784a7;
+  --color-primary-fixed: #ffd7f0;
+  --color-primary-fixed-dim: #eeb6db;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #451f3c;
+  --color-inverse-primary: #eeb6db;
+
+  --color-secondary: #735a31;
+  --color-secondary-container: #fddba7;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #785f35;
+
+  --color-tertiary: #51634e;
+  --color-tertiary-container: #859981;
+  --color-on-tertiary: #ffffff;
+
+  /* Surface Hierarchy */
+  --color-surface: #fcf9f8;
+  --color-surface-dim: #dcd9d9;
+  --color-surface-bright: #fcf9f8;
+  --color-surface-variant: #e4e2e1;
+  --color-surface-tint: #7d5070;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f6f3f2;
+  --color-surface-container: #f0eded;
+  --color-surface-container-high: #eae7e7;
+  --color-surface-container-highest: #e4e2e1;
+  --color-on-surface: #1b1c1c;
+  --color-on-surface-variant: #4e444a;
+  --color-inverse-surface: #303030;
+  --color-inverse-on-surface: #f3f0f0;
+
+  --color-background: #fcf9f8;
+  --color-on-background: #1b1c1c;
+
+  --color-outline: #80747a;
+  --color-outline-variant: #d2c2ca;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fcf9f8;
+  color: #1b1c1c;
+  font-family: var(--font-manrope), sans-serif;
+}
+
+/* Primary CTA gradient */
+.bg-primary-gradient {
+  background: linear-gradient(135deg, #7d5070 0%, #b784a7 100%);
+}
+
+/* Vellum offset paper effect */
+.vellum-overlay {
+  position: relative;
+}
+.vellum-overlay::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: -20px;
+  bottom: -20px;
+  background: #f6f3f2;
+  z-index: -1;
+  border-radius: 0.5rem;
 }
